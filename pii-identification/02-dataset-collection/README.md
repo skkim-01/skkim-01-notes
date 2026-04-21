@@ -1,6 +1,20 @@
 # 개인 정보 식별 모델 제작을 위한 데이터셋 수집
 
-> **작성일**: 2024년 8월 17일
+> **Summary** — Collection log and retrospective for the Korean-language
+> PII identification model's training data. Catalogs three in-house
+> datasets (`bespin-pii-ner`, `bespin-pii-qa/train`, `bespin-pii-qa/test`)
+> alongside comparison pre-training corpora (DeepMind mathematics,
+> Microsoft Orca, Korean Wikipedia, pycode), and walks through each
+> collection method attempted — open-source research, manual authoring,
+> GPT-4 generation, and conversion of ~120K Freshdesk tickets. Closes with
+> a retrospective on the scale of training data actually required, the
+> psychological toll of hand-reviewing generated PII text, and the
+> difficulty of unifying heterogeneous dataset formats (txt / jsonl / csv /
+> parquet). Typos and incomplete sentences found in later review were
+> corrected inline and logged at the bottom; an `Errata` section records
+> separate fact-checks that did not warrant edits.
+>
+> **Language**: Korean · **작성일**: 2024년 8월 17일
 
 ## 개요
 
