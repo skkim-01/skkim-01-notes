@@ -2,7 +2,7 @@
 
 > **Summary** — Methodology log and retrospective for applying the LiMA (Less Is More for Alignment) paper to PII fine-tuning with a small, hand-curated dataset. Covers rationale (only ~2,000 cleaned rows from ~120,000 raw; LLM-generated data blocked by GPT-4 / Llama3 licenses), LiMA hyperparameters (1,000 samples, 15 epochs, AdamW β1=0.9 / β2=0.95, weight decay 0.1, LR 1e-5→1e-6 linear decay, batch size 32, 2048 token context, residual dropout 0.0→0.3), and the planned departure from unsloth-based SFT toward full fine-tuning with pseudo-labeling / BIO and multi-GPU via llama-recipes. Includes a draft `TrainingArguments` and custom `TrainerCallback` implementation for epoch-gated checkpointing and linear dropout warm-up. Typos found in later review were corrected inline and logged at the bottom.
 >
-> **Language**: Korean · **작성일**: _unknown_
+> **Language**: Korean · **작성일**: 2024년 6월
 
 ## 개요
 
