@@ -2,7 +2,7 @@
 
 > **Summary** — Collection log and retrospective for the Korean-language
 > PII identification model's training data. Catalogs three in-house
-> datasets (`bespin-pii-ner`, `bespin-pii-qa/train`, `bespin-pii-qa/test`)
+> datasets (`pii-ner`, `pii-qa/train`, `pii-qa/test`)
 > alongside comparison pre-training corpora (DeepMind mathematics,
 > Microsoft Orca, Korean Wikipedia, pycode), and walks through each
 > collection method attempted — open-source research, manual authoring,
