@@ -52,3 +52,11 @@ This is deliberate:
 - **Per-document header:** Each document starts with a short English
   summary block plus a `Language` / original-date line, so readers landing
   from GitHub search can immediately judge relevance.
+
+## Tooling
+
+The docx-to-markdown conversion for each document, and the series-level
+README pages, were produced with Claude (Anthropic) assistance under the
+explicit goal of preserving the original body text as written; content
+edits are logged per document in `본문 수정 내역` and later corrections in
+`Errata`.
