@@ -6,8 +6,13 @@ originally written, with errata appended where later review found mistakes.
 
 ## Index
 
-Listed newest first.
-
+- **[pii-designed-2026/](./pii-designed-2026/)** · 2026-04 —
+  Design snapshot for a production-oriented Korean PII detection and
+  masking architecture. Three documents: the overall design (regex →
+  encoder NER pipeline, deterministic per-session mapping, fail-closed),
+  a Go + ONNX Runtime + CPU deployment guide, and a decoder-based
+  alternative with evaluation methodology. *Forward-looking design, not
+  a retrospective.*
 - **[pii-identification/](./pii-identification/)** · 2024-05 ~ 2024-08 —
   Series documenting an end-to-end Korean-language PII detection model
   project: GPU driver setup, dataset collection, model training, evaluation,
@@ -60,3 +65,15 @@ README pages, were produced with Claude (Anthropic) assistance under the
 explicit goal of preserving the original body text as written; content
 edits are logged per document in `본문 수정 내역` and later corrections in
 `Errata`.
+
+## License
+
+본 레포의 글과 문서는 [Creative Commons Attribution 4.0
+International (CC BY 4.0)](./LICENSE) 라이센스로 배포합니다. 인용·재게시·
+번역·개작 모두 허용되나, 저자명(skkim-01)과 원본 링크를 함께 표시해
+주시기 바랍니다.
+
+All written content in this repository is licensed under
+[CC BY 4.0](./LICENSE). You may share and adapt freely — including
+commercially — provided you credit the author (skkim-01) and link back
+to the original source.
