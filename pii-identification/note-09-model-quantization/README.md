@@ -96,6 +96,17 @@ model.save_quantized(target_path, use_safetensors=True)
 print(model)
 ```
 
+## Appendix
+
+### 실제 변환 스크립트
+
+> 본문에서 설명한 AWQ / GPTQ 변환을 실제로 수행한 스크립트를 함께 둔다. 본문 코드 발췌와 달리 CLI 인자 파싱과 경로 처리 등 실행 가능한 형태로 정리되어 있다.
+
+- [`./code/conv_awq.py`](./code/conv_awq.py) — `autoawq`를 이용해 base 모델을 AWQ 4-bit로 변환하고 저장.
+- [`./code/conv_gptq.py`](./code/conv_gptq.py) — `auto-gptq`를 이용한 GPTQ 변환 스크립트.
+
+본문 Errata에 남긴 "AWQ 미해결 / GPTQ 재로딩 실패" 항목은 이 스크립트로 해결되지 않았다 — 당시의 시도를 그대로 보존하는 목적.
+
 ---
 
 ## Errata (보완 사항, 본문 미반영)

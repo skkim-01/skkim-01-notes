@@ -2,9 +2,9 @@
 
 > 🇺🇸 **English version**: [README.md](./README.md)
 
-> **기간**: 2024-05 ~ 2024-08 (서비스 배포 2024-08, deep-dive 노트는 2024-10까지 이어짐)
+> **기간**: 2024-04 ~ 2024-10 (pre-study 2024-04, 본편 2024-05 ~ 2024-08, deep-dive 노트는 2024-10까지 이어짐)
 >
-> **TL;DR** — ML/LLM 경험이 거의 없던 상태에서 시작해 2024년 5월~8월, **3개월 동안 부딪쳐가며** 한국어 PII 탐지 시스템을 end-to-end로 만든 학습 기록. 4×H100 인프라 구축부터 110만 건 규모 데이터셋 만들기, DeepSpeed ZeRO-2 + LoRA로 Llama-3-8B 파인튜닝, 코사인 유사도 기반 평가, vLLM + FastAPI + Go LB 서빙까지 각 단계를 순서대로 헤쳐나가며 **시도한 것, 실패한 것, 이해한 것**을 그대로 써내려갔다. 최종 산출물은 실재한다 (1.1M 데이터셋, 체크포인트 10개, 돌아가는 서비스). 다만 이 repo의 일차적 가치는 매끈한 post-mortem이 아니라 **작성 당시의 학습 궤적이 그대로 보존된 기록**이라는 점이다. 나중에 알게 된 오류·오해는 본문을 조용히 고치지 않고 각 문서의 `Errata`에 별도로 남겼다.
+> **TL;DR** — ML/LLM 경험이 거의 없던 상태에서 2024년 5월~8월, **3개월 동안 혼자** 한국어 PII 탐지 시스템을 end-to-end로 만든 학습 기록. 8×H100 인프라 구축부터 110만 건 규모 데이터셋 만들기, DeepSpeed ZeRO-2 + LoRA로 Llama-3-8B 파인튜닝, 코사인 유사도 기반 평가, vLLM + FastAPI + Go LB 서빙까지 각 단계를 순서대로 부딪쳐가며 **시도한 것, 실패한 것, 이해한 것**을 그대로 써내려갔다. 최종 산출물은 실재한다 — 1.1M 데이터셋, 체크포인트 10개, HuggingFace private repo에 올라간 최종 머지 모델, 돌아가는 서비스. 다만 공개 벤치마크 수치는 테스트셋에 내부 고객 데이터가 포함되어 공개하지 못한다. 이 repo의 목적은 **작성 당시의 학습내용을 보존하기 위함**이라는 점이다. 나중에 알게 된 오류·오해는 본문을 조용히 고치지 않고 각 문서의 `Errata`에 별도로 남겼다.
 
 ## 한눈에 보기
 
@@ -54,7 +54,7 @@
 
 **GPT-4 hallucination 관찰**: GPT-4 생성 샘플을 스팟 체크한 결과, 미묘하게 비문이거나 문맥이 어긋난 한국어가 무시 못 할 비율로 존재. 개별 검수 없이는 대량 학습 데이터로 신뢰 불가 — 이는 스케일 관점에서도 템플릿 경로를 택한 또 하나의 근거.
 
-**"2~3백만 건도 부족하다"는 감각의 프레이밍**: Chinchilla scaling law(Hoffmann et al. 2022) 관점에서 해석 가능 — 타겟 도메인을 프리트레이닝에서 본 적 없는 베이스 모델을 태스크 데이터 양만으로 끌어올리는 데엔 구조적 한계가 있다.
+**"2~3백만 건도 부족하다"는 느낌**: Chinchilla scaling law(Hoffmann et al. 2022) 관점에서 해석 가능 — 타겟 도메인을 프리트레이닝에서 본 적 없는 베이스 모델을 태스크 데이터 양만으로 끌어올리는 데엔 구조적 한계가 있다.
 
 ### Phase 03 — 모델 학습
 
@@ -115,6 +115,10 @@ WANDB_DISABLED=true \
 
 3계층 구조: **Main (01–05)**는 프로젝트 타임라인, **Appendix**는 본편을 뒷받침한 2개의 집중 deep-dive, **Notes (01–10)**는 본편 작업과 나란히 작성한 짧은 기술 노트.
 
+### Pre-study
+
+- **00** — [GPT-2 test](./00-gpt-2-test/) — 본편 시작 전 GPT-2 / TF 1.15 핸즈온 워밍업 (2024-04). 학습 곡선의 실제 시작점 기록.
+
 ### Main
 
 - **01** — [Ubuntu 22.04.3 LTS H100 Driver Settings](./01-ubuntu-22.04-h100-driver-settings/)
@@ -140,6 +144,7 @@ WANDB_DISABLED=true \
 - [Note 08 — DeepSpeed](./note-08-deepspeed/) — 학습 스택의 DeepSpeed 측 심화.
 - [Note 09 — Model Quantization](./note-09-model-quantization/) — AWQ / GPTQ 탐색 노트.
 - [Note 10 — Vector DB Comparison](./note-10-vector-db-comparison/) — 검색 사이드 리서치 트랙의 Milvus / Qdrant / Chroma / Weaviate 스크래치패드.
+- [Note 11 — PEFT / SFTTrainer / TrainResult](./note-11-peft-sfttrainer-trainresult/) — HuggingFace의 PEFT, `SFTTrainer`, `TrainResult` 파라미터 문서를 학습 스택 옆에 복사·주석한 레퍼런스. 원문 인용 위주라 대부분 영문.
 
 ## 3개월 동안 배운 것
 
@@ -148,12 +153,6 @@ WANDB_DISABLED=true \
 - **PII 탐지는 기밀 정보 redaction과 다르다.** 모델은 개인 레벨 PII(이름·전화·이메일·주소)를 처리하지만 조직 레벨 식별자(자사명, 고객사명, 내부 GCP 프로젝트 ID)는 학습 대상이 아니라 그대로 통과한다. 이 한계는 이 공개본을 준비하며 스크린샷을 재검토하다가 비로소 눈에 들어왔다. 대외 채널에 모델 출력을 연결하기 **전에** 플래깅해야 할 제약이다. Note 03에 명시적으로 문서화.
 - **사후 정정은 본문 밖에 둔다.** Hopper에서의 fp16 vs bf16, LoRA `target_modules` substring matching, DDP vs ZeRO 개념 구분 — 모두 원본 작성 시점으로부터 몇 개월 뒤에야 제대로 이해한 것들이다. Appendix 혹은 Errata에 기록하고 본문은 그대로 유지.
 - **Chinchilla 프레이밍이 SFT에 대한 기대를 재조정했다.** 처음엔 "태스크 데이터 더 넣으면 더 좋은 모델"이라는 가정으로 시작했다. Hoffmann et al. 논문을 읽고 내 수치를 보며 관점이 바뀌었다 — Compute-optimal은 pre-training 결과지만 SFT가 고칠 수 있는 한계 범위를 규정한다. 타겟 도메인을 못 본 베이스 모델은 SFT 토큰을 더 투입해도 구해지지 않는다. 답은 "데이터 더"가 아니라 "베이스 모델 더 나은 것"이다.
-
-## 읽기 가이드
-
-- **2분 스캔**: 이 랜딩 페이지 + "한눈에 보기" 표.
-- **10분 훑기**: "기술적 하이라이트" 섹션 스캔 후, 자기 완결성이 가장 높은 Phase 02 (데이터셋)와 Phase 05 (서빙)로 click-in.
-- **완독**: 01 → 05 순서. Phase 03 전에 Appendix 01 (모델 내부)을 보면 학습 본문의 참조가 인식됨. 학습/서빙 내부 이해를 원하면 Notes 04/05/07/08.
 
 ## 언어
 

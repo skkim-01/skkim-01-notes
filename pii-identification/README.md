@@ -2,9 +2,9 @@
 
 > 🇰🇷 **한국어 버전**: [README.ko.md](./README.ko.md)
 
-> **Period**: 2024-05 ~ 2024-08 (service deployment 2024-08, deep-dive notes continued through 2024-10)
+> **Period**: 2024-04 ~ 2024-10 (pre-study 2024-04, main series 2024-05 ~ 2024-08, deep-dive notes continued through 2024-10)
 >
-> **TL;DR** — Three months (May~Aug 2024) of building a Korean-language PII detection system while learning ML/LLM from scratch. I had no hands-on experience in the stack going in, so I worked through each phase in order — GPU bring-up on a 4×H100 rig, a 1,102,385-row training corpus, DeepSpeed ZeRO-2 + LoRA fine-tuning of Llama-3-8B, cosine-similarity evaluation, and vLLM + FastAPI + Go-LB serving — and wrote down what I tried, what broke, and what I understood at each point. There is an end product (1.1 M rows, 10 checkpoints, a running service), but this repo is really the learning trail, not a polished write-up. Things I got wrong and figured out later go in `Errata` per document — I don't silently edit the body.
+> **TL;DR** — Three months (May~Aug 2024) of building a Korean-language PII detection system — **solo**, while learning ML/LLM from scratch. I had no hands-on experience in the stack going in, and no team to hand any phase off to, so I worked through each in order — GPU bring-up on a 4×H100 rig, a 1,102,385-row training corpus, DeepSpeed ZeRO-2 + LoRA fine-tuning of Llama-3-8B, cosine-similarity evaluation, and vLLM + FastAPI + Go-LB serving — and wrote down what I tried, what broke, and what I understood at each point. There is an end product (1.1 M rows, 10 checkpoints, a final merged model on a private HuggingFace repo, a running service), but this repo is really the learning trail, not a polished write-up. Public benchmark numbers are not published because the test set contains internal customer data. Things I got wrong and figured out later go in `Errata` per document — I don't silently edit the body.
 
 ## At a glance
 
@@ -119,6 +119,10 @@ WANDB_DISABLED=true \
 
 Three tiers. **Main (01–05)** follows the project timeline. **Appendix** is two focused deep-dives that fed into the main work. **Notes (01–10)** are shorter technical write-ups I kept alongside the main series.
 
+### Pre-study
+
+- **00** — [GPT-2 test](./00-gpt-2-test/) — hands-on warm-up with GPT-2 / TF 1.15 before the main series kicked off (2024-04). Records the actual starting point of the learning curve.
+
 ### Main
 
 - **01** — [Ubuntu 22.04.3 LTS H100 Driver Settings](./01-ubuntu-22.04-h100-driver-settings/)
@@ -144,6 +148,7 @@ Three tiers. **Main (01–05)** follows the project timeline. **Appendix** is tw
 - [Note 08 — DeepSpeed](./note-08-deepspeed/) — deeper dive on the DeepSpeed side of the training stack.
 - [Note 09 — Model Quantization](./note-09-model-quantization/) — AWQ / GPTQ exploration note.
 - [Note 10 — Vector DB Comparison](./note-10-vector-db-comparison/) — Milvus / Qdrant / Chroma / Weaviate scratchpad from the retrieval-side research track.
+- [Note 11 — PEFT / SFTTrainer / TrainResult](./note-11-peft-sfttrainer-trainresult/) — annotated reference of HuggingFace PEFT, `SFTTrainer`, and `TrainResult` parameter docs copied alongside the training stack. Mostly English source quotations.
 
 ## What three months taught me
 
@@ -152,12 +157,6 @@ Three tiers. **Main (01–05)** follows the project timeline. **Appendix** is tw
 - **PII detection is not the same problem as confidentiality redaction.** The model handles person-level PII (name, phone, email, address), but it was never trained on organization-level identifiers (company names, customer names, internal GCP project IDs), so those pass straight through. I only saw this while reviewing screenshots for this public write-up — worth flagging *before* the model output goes anywhere external. Documented in Note 03.
 - **Keep post-hoc corrections out of the original body.** H100 fp16-vs-bf16, LoRA `target_modules` substring matching, DDP-vs-ZeRO confusion — all of these I understood properly months after writing the original notes. Putting the corrections in appendices or Errata (not silently editing the body) keeps the "what I knew at the time" visible, which is the whole point of this repo.
 - **Chinchilla changed how I think about SFT data.** I started out assuming more task data would straightforwardly give me a better model. Reading Hoffmann et al. and watching my own curves shifted that: compute-optimal is a pre-training number, but the argument generalizes — a base model that never saw your domain won't be rescued by more SFT tokens. The answer is a better base, not more data.
-
-## Reading guide
-
-- **2-minute scan**: this landing page, plus the "At a glance" table.
-- **10-minute skim**: scan the "Technical highlights" section, then click into phase 02 (dataset) and phase 05 (serving) for the most self-contained depth.
-- **Full read**: 01 → 05 in order; Appendix 01 before phase 03 if the reader wants to recognize the model internals the training body references; Notes 04/05/07/08 for training/serving internals.
 
 ## Language
 
