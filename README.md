@@ -1,8 +1,11 @@
 # skkim-01-notes
 
-Field notes from real infrastructure and engineering work — install logs,
-debugging traces, setup journals, and project retrospectives. Kept as
-originally written, with errata appended where later review found mistakes.
+Notes from real infrastructure and engineering work — install logs,
+debugging traces, setup journals, and project retrospectives — alongside
+shorter concept notes, forward-looking design snapshots, and a reference
+index. Field notes are kept as originally written, with errata appended
+where later review found mistakes; see Conventions for where that rule
+does not apply.
 
 ## Index
 
@@ -13,12 +16,29 @@ originally written, with errata appended where later review found mistakes.
   a Go + ONNX Runtime + CPU deployment guide, and a decoder-based
   alternative with evaluation methodology. *Forward-looking design, not
   a retrospective.*
+- **[2025/](./2025/)** · 2025 —
+  Short concept notes taken while reading papers and research text, in
+  two tracks: lexical retrieval (TF-IDF → BM25 → vector search → RRF)
+  and the probability-model lineage running from Bayes' theorem through
+  Markov chains to Diffusion. *Korean bodies.* Unlike the field-note
+  folders, later corrections are folded into the body rather than kept
+  as Errata.
+- **[google-custom-search-mcp-2025/](./google-custom-search-mcp-2025/)** · 2025-06 —
+  Single-file MCP server (FastMCP) exposing Google Custom Search together
+  with page-body extraction: a reused-chromium browser pool, anti-detection
+  context setup, heavy-resource blocking, and trafilatura extraction.
+  *A code artifact rather than a note* — kept for the browser-pool and
+  crawl-setup pattern.
 - **[pii-identification/](./pii-identification/)** · 2024-05 ~ 2024-08 —
   Series documenting an end-to-end Korean-language PII detection model
   project: GPU driver setup, dataset collection, model training, evaluation,
   and service deployment. Organized as a 5-chapter main sequence plus
   Appendix and Notes. *Korean, partially published.* See the
   [series index](./pii-identification/) for the full outline.
+- **[papers/](./papers/)** · ongoing —
+  Link-only index of papers, standards, and references, grouped by topic
+  (architecture, training, retrieval, and so on). PDFs are not hosted here
+  for copyright reasons; only links are kept.
 
 ## Language policy
 
@@ -48,12 +68,18 @@ This is deliberate:
   …) with kebab-case descriptive names. Ordering reflects project timeline.
 - **Index order:** The index in this README is reverse-chronological
   (newest first) so "what's latest" is immediately visible on landing.
-- **Preservation:** The original author's judgment, tentative phrasing, and
-  mistakes are preserved in each document's body. The body is a historical
-  record.
-- **Errata:** Errors, outdated steps, and omissions discovered after the
-  fact go in a separate `Errata` section at the bottom of each document —
-  never by silently editing the original body.
+  Standing indexes with no single date sit at the end.
+- **Preservation:** In the field-note folders the original author's
+  judgment, tentative phrasing, and mistakes are preserved in each
+  document's body. The body is a historical record.
+- **Errata:** In those same folders, errors, outdated steps, and omissions
+  discovered after the fact go in a separate `Errata` section at the bottom
+  of each document — never by silently editing the original body.
+- **Exception, concept notes:** `2025/` collects short concept notes rather
+  than a dated work trail, so there is no original session to preserve.
+  Corrections found in later review are folded into the body and each note
+  is kept readable as one finished piece; what changed when is left to the
+  git history.
 - **Per-document header:** Each document starts with a short English
   summary block plus a `Language` / original-date line, so readers landing
   from GitHub search can immediately judge relevance.
@@ -64,7 +90,9 @@ The docx-to-markdown conversion for each document, and the series-level
 README pages, were produced with Claude (Anthropic) assistance under the
 explicit goal of preserving the original body text as written; content
 edits are logged per document in `본문 수정 내역` and later corrections in
-`Errata`.
+`Errata`. The `2025/` concept notes were revised with the same assistance,
+but under the folded-in policy described above rather than the preservation
+one.
 
 ## License
 
