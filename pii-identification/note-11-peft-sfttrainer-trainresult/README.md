@@ -2,7 +2,7 @@
 
 > **Summary** — Methodology log and retrospective for the PEFT / SFTTrainer / TrainingArguments training stack used in the pii-identification fine-tuning pipeline. Covers upstream class signatures for `transformers.Trainer`, `trl.SFTTrainer`, and `transformers.TrainingArguments` (HuggingFace docstrings), the author's current `SFTTrainer` invocation (per_device_train_batch_size=2, gradient_accumulation_steps=4, num_train_epochs=10, warmup_steps=10, max_steps=60, adamw_8bit, lr_scheduler_type="linear", seed=3407), and an Appendix on `ParallelMode`, the full `OptimizerNames` enum, and a custom step-decay LR scheduler example built on `AdamW`. Complements `note-02-hyper-parameters` as the class-level deep dive behind the hyperparameter choices. Language: English-dominant (Korean appears only as inline code comments). An Errata section at the bottom records mistakes and outdated steps found in later review; the body above is preserved as originally written.
 >
-> **Language**: English · **작성일**: _unknown_
+> **Language**: English · **작성일**: 2024년 5월
 
 ## 개요
 
